@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#004a8f">
+  <title>Calendários Escolares - Governo de Pernambuco (2027)</title>
+  <style>
+    :root {
+      --primary: #004a8f;
+      --primary-dark: #003366;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 55%, #0066b3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .icon-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      background: #e8f1fb;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e8f1fb;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #dbeafe;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-abrir {
+      display: block;
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(0, 74, 143, 0.25);
+    }
+
+    .btn-abrir:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-abrir:active {
+      transform: scale(0.98);
+    }
+
+    .dica {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon-box">📅</div>
+    <span class="badge">Ano Letivo 2027</span>
+    <h1>Calendários Escolares<br>Governo de Pernambuco</h1>
+    <p id="status-texto">Abrindo seu calendário interativo personalizado...</p>
+
+    <div class="spinner" id="loader"></div>
+
+    <a href="https://script.google.com/macros/s/AKfycbwie-ynszEnnKlFLfJDQmCL_KPOJ5mCNyrFL9F1cI1Z5zmxOkNt0eQMXobNom-kLyHJMQ/exec" id="btn-acesso" class="btn-abrir">Abrir Meu Calendário 2027</a>
+
+    <div class="dica">
+      No primeiro acesso, faça login com sua Conta Google para criar automaticamente sua agenda pessoal no Drive.
+    </div>
+  </main>
+
+  <script>
+    const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbwie-ynszEnnKlFLfJDQmCL_KPOJ5mCNyrFL9F1cI1Z5zmxOkNt0eQMXobNom-kLyHJMQ/exec";
+
+    const btn = document.getElementById("btn-acesso");
+    const statusTexto = document.getElementById("status-texto");
+    const loader = document.getElementById("loader");
+
+    if (URL_WEB_APP && URL_WEB_APP.startsWith("https://")) {
+      btn.href = URL_WEB_APP;
+
+      // Redireciona automaticamente após 800ms
+      setTimeout(() => {
+        window.location.replace(URL_WEB_APP);
+      }, 800);
+    } else {
+      loader.style.display = "none";
+      statusTexto.textContent = "Configure a URL do Web App no arquivo index.html antes de publicar.";
+    }
+  </script>
+</body>
+</html>
